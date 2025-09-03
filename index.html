@@ -127,6 +127,19 @@
                     <div id="status-message" class="mt-4 text-center text-sm"></div>
                 </div>
             </form>
+
+            <!-- Sección de Resultados -->
+            <div id="result-section" class="hidden mt-8 text-center">
+                <h2 class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-4">¡Tu Anuncio UGC está listo!</h2>
+                <div class="bg-gray-800 p-4 rounded-lg inline-block border border-gray-700">
+                     <img id="generated-image" src="" alt="Imagen generada por IA" class="max-w-full h-auto rounded-md mx-auto shadow-lg" style="max-height: 400px;">
+                </div>
+                <a id="download-button" href="#" download="anuncio-ugc.png" class="mt-6 inline-flex justify-center items-center gap-2 bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-transform transform hover:scale-105">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    <span>Descargar Imagen</span>
+                </a>
+            </div>
+
         </div>
         <footer class="text-center mt-8 text-slate-500 text-sm">
             <p>Una solución para tu Ecommerce. Anuncios infinitos, a tu estilo.</p>
@@ -148,6 +161,10 @@
         
         const personImagePreview = document.getElementById('person-image-preview');
         const personPlaceholder = document.getElementById('person-placeholder');
+
+        const resultSection = document.getElementById('result-section');
+        const generatedImage = document.getElementById('generated-image');
+        const downloadButton = document.getElementById('download-button');
 
         const webhookUrl = 'https://miia360n8n.ktrachitas.store/webhook/apppropia';
 
@@ -173,6 +190,9 @@
         // Manejo del envío del formulario
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
+
+            // Ocultar resultados anteriores al iniciar un nuevo envío
+            resultSection.classList.add('hidden');
 
             // Validación
             const productImage = productImageInput.files[0];
@@ -206,8 +226,22 @@
                 });
 
                 if (response.ok) {
-                    statusMessage.textContent = '¡Éxito! Tu solicitud ha sido enviada correctamente.';
+                    statusMessage.textContent = '¡Éxito! Tu imagen está lista.';
                     statusMessage.className = 'mt-4 text-center text-sm text-green-400';
+                    
+                    // Asumimos que el webhook devuelve la imagen directamente
+                    const imageBlob = await response.blob();
+                    const imageUrl = URL.createObjectURL(imageBlob);
+
+                    generatedImage.src = imageUrl;
+                    downloadButton.href = imageUrl;
+                    
+                    // Generar un nombre de archivo dinámico
+                    const fileExtension = imageBlob.type.split('/')[1] || 'png';
+                    downloadButton.download = `anuncio-ugc-${Date.now()}.${fileExtension}`;
+                    
+                    resultSection.classList.remove('hidden');
+
                     form.reset(); // Limpiar el formulario
                     productImagePreview.classList.add('hidden');
                     productPlaceholder.classList.remove('hidden');
@@ -232,4 +266,3 @@
     </script>
 </body>
 </html>
-
