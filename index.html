@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impulso UGC: Generador de Anuncios</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para el fondo con gradiente animado */
+        .gradient-bg {
+            background: linear-gradient(-45deg, #121212, #212121, #d35400, #f39c12);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* Estilo para el input de archivo personalizado */
+        .file-input-container {
+            border: 2px dashed #4b5563;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        .file-input-container:hover {
+            border-color: #f97316;
+            background-color: #1f2937;
+        }
+        /* Ocultar el input de archivo por defecto */
+        input[type="file"] {
+            display: none;
+        }
+        /* Estilo para los previsualizadores de imagen */
+        .image-preview {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 0.5rem;
+        }
+    </style>
+</head>
+<body class="gradient-bg text-slate-200 antialiased">
+
+    <div class="min-h-screen flex flex-col items-center justify-center p-4">
+        
+        <div class="w-full max-w-2xl mx-auto bg-gray-900/50 backdrop-blur-sm rounded-2xl shadow-2xl p-6 md:p-10 border border-gray-700">
+            
+            <!-- Encabezado -->
+            <div class="text-center mb-8">
+                <h1 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">
+                    Impulso UGC
+                </h1>
+                <p class="text-slate-400 mt-2">Transforma tus fotos en anuncios que venden. Sube, elige y genera.</p>
+            </div>
+
+            <!-- Formulario -->
+            <form id="ugc-form" class="space-y-6">
+                
+                <!-- Sección de Carga de Imágenes -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Carga de Foto de Producto -->
+                    <div>
+                        <label for="product-image" class="block text-sm font-medium text-slate-300 mb-2">1. Sube la foto del producto</label>
+                        <label for="product-image-input" class="file-input-container flex flex-col items-center justify-center p-6 rounded-lg cursor-pointer text-center">
+                            <div id="product-preview-container">
+                                <img id="product-image-preview" src="" alt="Vista previa del producto" class="hidden image-preview mb-4">
+                            </div>
+                            <div id="product-placeholder">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-12 w-12 text-slate-500"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                                <p class="mt-2 text-sm text-slate-400"><span class="font-semibold text-orange-400">Haz clic para subir</span> o arrastra</p>
+                                <p class="text-xs text-slate-500">PNG, JPG, JPEG, WEBP</p>
+                            </div>
+                        </label>
+                        <input type="file" id="product-image-input" accept="image/jpeg, image/png, image/jpg, image/webp">
+                    </div>
+                    
+                    <!-- Carga de Foto de Persona -->
+                    <div>
+                        <label for="person-image" class="block text-sm font-medium text-slate-300 mb-2">2. Sube la foto de la persona</p></label>
+                         <label for="person-image-input" class="file-input-container flex flex-col items-center justify-center p-6 rounded-lg cursor-pointer text-center">
+                            <div id="person-preview-container">
+                                <img id="person-image-preview" src="" alt="Vista previa de la persona" class="hidden image-preview mb-4">
+                            </div>
+                            <div id="person-placeholder">
+                               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mx-auto h-12 w-12 text-slate-500"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="12" r="10"/></svg>
+                                <p class="mt-2 text-sm text-slate-400"><span class="font-semibold text-orange-400">Haz clic para subir</span> o arrastra</p>
+                                <p class="text-xs text-slate-500">PNG, JPG, JPEG, WEBP</p>
+                            </div>
+                        </label>
+                        <input type="file" id="person-image-input" accept="image/jpeg, image/png, image/jpg, image/webp">
+                    </div>
+                </div>
+
+                <!-- Selección de Estilo -->
+                <div>
+                    <label for="style-select" class="block text-sm font-medium text-slate-300 mb-2">3. Elige el estilo deseado</label>
+                    <select id="style-select" name="style" class="w-full bg-gray-800 border border-gray-700 rounded-md p-3 text-slate-200 focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition">
+                        <option value="" disabled selected>Selecciona un escenario...</option>
+                        <option value="Natural Setting">Natural Setting</option>
+                        <option value="Lifestyle Setting">Lifestyle Setting</option>
+                        <option value="Urban environment">Urban environment</option>
+                        <option value="Studio backdrop">Studio backdrop</option>
+                        <option value="Professional photoshoot">Professional photoshoot</option>
+                        <option value="Modern context">Modern context</option>
+                        <option value="Elegant atmosphere">Elegant atmosphere</option>
+                        <option value="Dynamic scene">Dynamic scene</option>
+                    </select>
+                </div>
+                
+                <!-- Botón de Envío y Mensajes -->
+                <div>
+                    <button type="submit" id="submit-button" class="w-full flex justify-center items-center gap-2 bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold py-3 px-4 rounded-lg shadow-lg transition-transform transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <span id="button-text">Generar Anuncio UGC</span>
+                        <div id="loading-spinner" class="hidden w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    </button>
+                    <div id="status-message" class="mt-4 text-center text-sm"></div>
+                </div>
+            </form>
+        </div>
+        <footer class="text-center mt-8 text-slate-500 text-sm">
+            <p>Una solución para tu Ecommerce. Anuncios infinitos, a tu estilo.</p>
+        </footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('ugc-form');
+        const productImageInput = document.getElementById('product-image-input');
+        const personImageInput = document.getElementById('person-image-input');
+        const styleSelect = document.getElementById('style-select');
+        const submitButton = document.getElementById('submit-button');
+        const statusMessage = document.getElementById('status-message');
+        const buttonText = document.getElementById('button-text');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        
+        const productImagePreview = document.getElementById('product-image-preview');
+        const productPlaceholder = document.getElementById('product-placeholder');
+        
+        const personImagePreview = document.getElementById('person-image-preview');
+        const personPlaceholder = document.getElementById('person-placeholder');
+
+        const webhookUrl = 'https://miia360n8n.ktrachitas.store/webhook/apppropia';
+
+        // Función para mostrar la vista previa de la imagen
+        const setupImagePreview = (input, preview, placeholder) => {
+            input.addEventListener('change', (event) => {
+                const file = event.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        preview.src = e.target.result;
+                        preview.classList.remove('hidden');
+                        placeholder.classList.add('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        };
+
+        setupImagePreview(productImageInput, productImagePreview, productPlaceholder);
+        setupImagePreview(personImageInput, personImagePreview, personPlaceholder);
+
+        // Manejo del envío del formulario
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            // Validación
+            const productImage = productImageInput.files[0];
+            const personImage = personImageInput.files[0];
+            const selectedStyle = styleSelect.value;
+
+            if (!productImage || !personImage || !selectedStyle) {
+                statusMessage.textContent = 'Por favor, completa todos los campos.';
+                statusMessage.className = 'mt-4 text-center text-sm text-red-400';
+                return;
+            }
+
+            // Cambiar estado del botón a "Enviando"
+            submitButton.disabled = true;
+            buttonText.textContent = 'Generando...';
+            loadingSpinner.classList.remove('hidden');
+            statusMessage.textContent = 'Enviando datos, por favor espera.';
+            statusMessage.className = 'mt-4 text-center text-sm text-amber-400';
+            
+            // Crear FormData para enviar los archivos y datos
+            const formData = new FormData();
+            formData.append('productImage', productImage);
+            formData.append('personImage', personImage);
+            formData.append('style', selectedStyle);
+
+            try {
+                // Enviar datos al webhook de n8n
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    body: formData,
+                });
+
+                if (response.ok) {
+                    statusMessage.textContent = '¡Éxito! Tu solicitud ha sido enviada correctamente.';
+                    statusMessage.className = 'mt-4 text-center text-sm text-green-400';
+                    form.reset(); // Limpiar el formulario
+                    productImagePreview.classList.add('hidden');
+                    productPlaceholder.classList.remove('hidden');
+                    personImagePreview.classList.add('hidden');
+                    personPlaceholder.classList.remove('hidden');
+                } else {
+                    const errorData = await response.json();
+                    throw new Error(`Error del servidor: ${response.status} ${response.statusText}. Detalles: ${JSON.stringify(errorData)}`);
+                }
+
+            } catch (error) {
+                console.error('Error al enviar el formulario:', error);
+                statusMessage.textContent = 'Hubo un error al enviar tu solicitud. Inténtalo de nuevo.';
+                statusMessage.className = 'mt-4 text-center text-sm text-red-400';
+            } finally {
+                // Restaurar el estado del botón
+                submitButton.disabled = false;
+                buttonText.textContent = 'Generar Anuncio UGC';
+                loadingSpinner.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
+
